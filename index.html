@@ -1,197 +1,579 @@
-<!doctype html>
-<html lang="es-AR">
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0a">
-  <meta
-    name="description"
-    content="Conocé Aomori, shorts de Muay Thai confeccionados en Argentina. Explorá nuestros diseños, consultá tu talle y encargá tu short personalizado."
-  >
-  <title>Aomori | Shorts de Muay Thai</title>
-  <link rel="icon" href="/FAVICON.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="AOMORI. Indumentaria deportiva diseñada para quienes viven los deportes de combate.">
+
+    <title>AOMORI® — Built for Combat</title>
+
+    <link rel="icon" type="image/png" href="img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-  <a class="skip" href="#coleccion">Ir a la colección</a>
 
-  <!-- Íconos utilizados en el menú y los botones de contacto -->
-  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <symbol id="instagram" viewBox="0 0 24 24">
-        <rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5"/>
-        <circle cx="12" cy="12" r="4.1"/>
-        <circle cx="17.6" cy="6.6" r=".8" fill="currentColor" stroke="none"/>
-      </symbol>
-
-      <symbol id="whatsapp" viewBox="0 0 24 24">
-        <path d="M3 21l1.4-4.7A9 9 0 1 1 8 20z"/>
-        <path
-          d="M8.2 7.1c-.7.2-1.1 1.1-.9 2.1.5 3.5 4.5 7.6 7.9 7.3 1.1-.1 1.9-.9 2-2l-2.6-1.3-1.2 1c-1.7-.7-3-2-3.7-3.6l.9-1.2-1.2-2.4z"
-          stroke-width="1.1"
-        />
-      </symbol>
-
-      <symbol id="menu" viewBox="0 0 24 24">
-        <path d="M3 7h18M3 12h18M3 17h18"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <div class="strip">
-    Confección argentina <i aria-hidden="true"></i> Shorts de Muay Thai
-  </div>
-
-  <header>
-    <a href="#inicio" class="wordmark" aria-label="Aomori, inicio">
-      <img src="assets/wordmark.png" alt="Aomori">
-    </a>
-
-    <nav id="nav" aria-label="Navegación principal">
-      <a href="#coleccion">Colección</a>
-      <a href="#marca">La marca</a>
-      <a href="#talles">Guía de talles</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-
-    <div class="social"></div>
-
-    <button
-      class="menubtn"
-      type="button"
-      aria-label="Abrir menú"
-      aria-controls="nav"
-      aria-expanded="false"
-    >
-      <svg aria-hidden="true"><use href="#menu"></use></svg>
-    </button>
-  </header>
-
-  <main id="inicio">
-    <!-- Portada y último short confeccionado -->
-    <section class="hero" aria-label="Presentación de Aomori">
-      <div class="banner">
-        <div>
-          <p class="kicker"><span></span> Indumentaria de combate</p>
-
-          <h1>Por y para<br><em>peleadores.</em></h1>
-
-          <p class="intro">
-            Shorts de Muay Thai diseñados, probados y confeccionados
-            por un peleador.
-          </p>
-
-          <a class="btn primary" href="#coleccion">Explorar colección</a>
+    <!-- PANTALLA DE CARGA -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <span class="loader-brand">AOMORI<span>®</span></span>
+            <div class="loader-track">
+                <div id="loader-bar"></div>
+            </div>
+            <div class="loader-info">
+                <span>INITIALIZING SYSTEM</span>
+                <span id="loader-counter">00%</span>
+            </div>
         </div>
-      </div>
+    </div>
 
-      <figure class="hero-photo">
-        <img
-          src="ULTIMO.png"
-          alt="Short personalizado Perro Team, con laterales rojos, frente negro y detalles dorados"
-          fetchpriority="high"
-        >
-        <figcaption>
-          <span class="eyebrow">Última confección</span>
-          <strong>Dogfighters · Perro Team</strong>
-        </figcaption>
-      </figure>
-    </section>
+    <!-- EFECTOS GLOBALES -->
+    <div class="noise"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="scroll-progress" id="scroll-progress"></div>
 
-    <!-- Las tarjetas de los shorts se cargan desde main.js -->
-    <section id="coleccion" class="section">
-      <p class="kicker"><span></span> La colección</p>
+    <!-- NAVEGACIÓN -->
+    <header class="header">
+        <a href="#inicio" class="brand">
+            <img src="img/logo.png" alt="Logo Aomori">
+            <span>AOMORI<sup>®</sup></span>
+        </a>
 
-      <div class="heading">
-        <h2>Nuestros <em>shorts.</em></h2>
-        <p>Algunos de los shorts que pasaron por nuestro taller.</p>
-      </div>
+        <nav class="navigation" id="navigation">
+            <a href="#inicio">Inicio</a>
+            <a href="#coleccion">Colección</a>
+            <a href="#marca">Nosotros</a>
+            <a href="#talles">Talles</a>
+            <a href="#personalizados">Personalizados</a>
+        </nav>
 
-      <div class="cards" id="cards"></div>
-    </section>
+        <a class="nav-cta magnetic" data-whatsapp
+           href="#contacto">
+            CONTACTO
+            <i data-lucide="arrow-up-right"></i>
+        </a>
 
-    <!-- Imagen vertical en formato historia de Instagram -->
-    <section id="marca" class="story">
-      <img
-        src="assets/story.webp"
-        width="900"
-        height="1600"
-        loading="lazy"
-        alt="Historia de Aomori en blanco y negro con el short All Eyes On Me de Neme Team"
-      >
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
 
-      <div>
-        <p class="kicker"><span></span> La marca</p>
-        <h2>Del gimnasio<br><em>al taller.</em></h2>
+    <main>
 
-        <p>
-          El inicio de la Marca comenzo siendo un peleador de Muay Thai, quien queria que los peleadores no solo tuvieran un short lindo sino tambien de buena calidad. En el gimnasio pruebo cómo responde cada corte al patear,
-          levantar la rodilla y volver a la guardia.
-        </p>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
 
-        <p>
-          En el taller elijo las telas, combino los colores y detalle de cada pieza.
-          La idea es que puedas moverte cómodo y subir al ring con un short
-          que sientas tuyo.
-        </p>
-      </div>
-    </section>
+            <canvas id="particles"></canvas>
 
-    <section id="talles" class="section fit">
-      <div>
-        <p class="kicker"><span></span> Antes de elegir</p>
-        <h2>Guía de <em>talles.</em></h2>
+            <div class="hero-grid"></div>
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-orbit orbit-three"></div>
 
-        <p>
-          Los rangos corresponden a medidas orientativas.
-          El calce de Aomori varía según el modelo y la tela. Para orientarte,
-          pasanos tu peso y tus contornos de cintura y cadera.
-        </p>
-      </div>
+            <div class="hero-watermark">AOMORI</div>
 
-      <div>
-        <table>
-          <caption>Referencia orientativa por peso</caption>
-          <thead>
-            <tr>
-              <th scope="col">Talle</th>
-              <th scope="col">Peso del peleador</th>
-            </tr>
-          </thead>
-          <tbody id="sizes"></tbody>
-        </table>
-      </div>
-    </section>
+            <div class="hero-image">
+                <img src="img/hero.webp" alt="Short deportivo Aomori">
+            </div>
 
-    <section id="contacto" class="contact">
-      <p class="kicker"><span></span> Pedidos y consultas</p>
+            <div class="hero-content">
+                <div class="eyebrow hero-enter">
+                    <span class="status-dot"></span>
+                    INDEPENDENT FIGHTWEAR
+                </div>
 
-      <h2>¿Cómo querés<br><em>tu próximo short?</em></h2>
+                <h1 class="hero-title">
+                    <span class="hero-enter">BUILT</span>
+                    <span class="outline hero-enter">FOR</span>
+                    <span class="glitch hero-enter"
+                          data-text="COMBAT.">COMBAT.</span>
+                </h1>
 
-      <p>
-        Contanos qué modelo te gustó, qué colores tenés en mente
-        o qué diseño querés para tu gimnasio.
-      </p>
+                <p class="hero-description hero-enter">
+                    Diseñado para resistir.
+                    Creado para moverse.
+                    Hecho para quienes nunca retroceden.
+                </p>
 
-      <div class="channels"></div>
-    </section>
-  </main>
+                <div class="hero-actions hero-enter">
+                    <a href="#coleccion" class="button button-primary magnetic">
+                        EXPLORAR COLECCIÓN
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
 
-  <footer>
-    <a class="wordmark" href="#inicio">
-      <img src="assets/wordmark.png" alt="Aomori">
+                    <a href="#contacto" data-instagram
+                       class="icon-button magnetic" aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-coordinate">
+                ARGENTINA // AOMORI®
+                <span>DESIGNED FOR THE FIGHT</span>
+            </div>
+
+            <a href="#coleccion" class="scroll-indicator">
+                <span>SCROLL TO EXPLORE</span>
+                <i data-lucide="arrow-down"></i>
+            </a>
+
+            <div class="hero-index">01 — 06</div>
+        </section>
+
+        <!-- CINTA INFINITA -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>NO LIMITS ✳ BUILT FOR COMBAT ✳ AOMORI® ✳ NO EXCUSES ✳</span>
+                <span>NO LIMITS ✳ BUILT FOR COMBAT ✳ AOMORI® ✳ NO EXCUSES ✳</span>
+            </div>
+        </div>
+
+        <!-- COLECCIÓN -->
+        <section class="section collection" id="coleccion">
+
+            <div class="section-label reveal">
+                <span>01 / COLLECTION</span>
+                <span>DESIGNED IN ARGENTINA</span>
+            </div>
+
+            <div class="section-heading reveal">
+                <h2>NOT JUST<br><span class="accent">FIGHTWEAR.</span></h2>
+                <p>
+                    Indumentaria que combina identidad,
+                    resistencia y libertad de movimiento.
+                    Dentro y fuera del gimnasio.
+                </p>
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product-card tilt reveal">
+                    <div class="product-image">
+                        <span class="product-tag">MUAY THAI</span>
+                        <span class="product-number">001</span>
+                        <img src="img/short-01.webp"
+                             alt="Short de Muay Thai Aomori"
+                             loading="lazy">
+                        <span class="product-bg-text">FIGHT</span>
+                    </div>
+
+                    <div class="product-info">
+                        <div>
+                            <span class="small-label">FIGHT SERIES</span>
+                            <h3>Combat 01</h3>
+                            <p>Short de Muay Thai</p>
+                        </div>
+
+                        <a href="#contacto" class="product-link"
+                           data-product="Short Combat 01"
+                           aria-label="Consultar por Combat 01">
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="product-card tilt reveal">
+                    <div class="product-image">
+                        <span class="product-tag">MUAY THAI</span>
+                        <span class="product-number">002</span>
+                        <img src="img/short-02.webp"
+                             alt="Short de Muay Thai Combat 02"
+                             loading="lazy">
+                        <span class="product-bg-text">POWER</span>
+                    </div>
+
+                    <div class="product-info">
+                        <div>
+                            <span class="small-label">FIGHT SERIES</span>
+                            <h3>Combat 02</h3>
+                            <p>Short de Muay Thai</p>
+                        </div>
+
+                        <a href="#contacto" class="product-link"
+                           data-product="Short Combat 02"
+                           aria-label="Consultar por Combat 02">
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="product-card tilt reveal">
+                    <div class="product-image">
+                        <span class="product-tag">MUAY THAI</span>
+                        <span class="product-number">003</span>
+                        <img src="img/short-03.webp"
+                             alt="Short de Muay Thai Combat 03"
+                             loading="lazy">
+                        <span class="product-bg-text">CHAOS</span>
+                    </div>
+
+                    <div class="product-info">
+                        <div>
+                            <span class="small-label">FIGHT SERIES</span>
+                            <h3>Combat 03</h3>
+                            <p>Short de Muay Thai</p>
+                        </div>
+
+                        <a href="#contacto" class="product-link"
+                           data-product="Short Combat 03"
+                           aria-label="Consultar por Combat 03">
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="collection-bottom reveal">
+                <p>ALGUNOS DE LOS SHORTS QUE HEMOS CONFECCIONADO.</p>
+
+                <a href="#contacto" data-instagram class="text-link">
+                    VER MÁS EN INSTAGRAM
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- BANNER INTERMEDIO -->
+        <section class="impact-banner">
+            <img src="img/banner.webp" alt="" loading="lazy">
+
+            <div class="banner-overlay"></div>
+
+            <div class="banner-content reveal">
+                <span>THE FIGHT NEVER ENDS.</span>
+                <h2>BREAK<br>THE <em>LIMIT.</em></h2>
+                <p>Tu disciplina. Tu identidad. Tu forma de pelear.</p>
+            </div>
+
+            <span class="banner-side-text">AOMORI® // COMBAT DIVISION</span>
+        </section>
+
+        <!-- NUEVOS PRODUCTOS -->
+        <section class="section upcoming" id="proximamente">
+
+            <div class="section-label reveal">
+                <span>02 / NEXT GENERATION</span>
+                <span>IN DEVELOPMENT</span>
+            </div>
+
+            <div class="section-heading reveal">
+                <h2>WHAT'S<br><span class="accent">NEXT?</span></h2>
+
+                <p>
+                    Estamos desarrollando nuevas prendas
+                    para acompañarte en cada entrenamiento.
+                </p>
+            </div>
+
+            <div class="upcoming-grid">
+
+                <article class="upcoming-card reveal tilt">
+                    <img src="img/top.webp" alt="Top deportivo"
+                         loading="lazy">
+                    <div class="upcoming-overlay"></div>
+                    <span class="coming-tag">COMING SOON</span>
+                    <div class="upcoming-info">
+                        <span>01 / PERFORMANCE</span>
+                        <h3>TOP<br>DEPORTIVO</h3>
+                    </div>
+                </article>
+
+                <article class="upcoming-card reveal tilt">
+                    <img src="img/musculosa.webp" alt="Musculosa deportiva"
+                         loading="lazy">
+                    <div class="upcoming-overlay"></div>
+                    <span class="coming-tag">COMING SOON</span>
+                    <div class="upcoming-info">
+                        <span>02 / TRAINING</span>
+                        <h3>TRAINING<br>TANK</h3>
+                    </div>
+                </article>
+
+                <article class="upcoming-card reveal tilt">
+                    <img src="img/remera.webp" alt="Remera deportiva"
+                         loading="lazy">
+                    <div class="upcoming-overlay"></div>
+                    <span class="coming-tag">COMING SOON</span>
+                    <div class="upcoming-info">
+                        <span>03 / PERFORMANCE</span>
+                        <h3>TRAINING<br>TEE</h3>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- LA MARCA -->
+        <section class="section about" id="marca">
+
+            <div class="about-visual reveal">
+                <img src="img/marca.webp"
+                     alt="Identidad de Aomori"
+                     loading="lazy">
+
+                <div class="about-image-label">
+                    <span>EST. IN ARGENTINA</span>
+                    <span>AOMORI®</span>
+                </div>
+
+                <div class="rotating-seal">
+                    <svg viewBox="0 0 120 120">
+                        <defs>
+                            <path id="circle-text"
+                                  d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                        </defs>
+                        <text>
+                            <textPath href="#circle-text">
+                                BUILT FOR COMBAT ✳ AOMORI® ✳
+                            </textPath>
+                        </text>
+                    </svg>
+                    <span>✳</span>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <div class="section-label reveal">
+                    <span>03 / OUR DNA</span>
+                </div>
+
+                <h2 class="reveal">
+                    POR Y PARA<br>
+                    <span class="accent">PELEADORES.</span>
+                </h2>
+
+                <p class="reveal">
+                    AOMORI nace desde adentro del gimnasio.
+                    Desde el entrenamiento, el cansancio,
+                    la disciplina y las ganas de superarse.
+                </p>
+
+                <p class="reveal">
+                    Confeccionamos indumentaria pensando en
+                    quienes practican deportes de combate.
+                    Buscamos comodidad, resistencia y libertad
+                    de movimiento sin dejar de lado algo
+                    fundamental: verte bien.
+                </p>
+
+                <div class="values reveal">
+                    <div>
+                        <i data-lucide="shield"></i>
+                        <span>RESISTENCIA</span>
+                    </div>
+                    <div>
+                        <i data-lucide="zap"></i>
+                        <span>MOVILIDAD</span>
+                    </div>
+                    <div>
+                        <i data-lucide="fingerprint"></i>
+                        <span>IDENTIDAD</span>
+                    </div>
+                </div>
+
+                <a href="#contacto" data-instagram
+                   class="button button-outline magnetic reveal">
+                    CONOCÉ AOMORI
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- MANIFIESTO -->
+        <section class="manifesto">
+            <span class="small-label reveal">THE AOMORI MINDSET</span>
+
+            <p class="manifesto-text">
+                No se trata solamente de
+                <span>pelear.</span>
+                Se trata de quién
+                <span>elegís ser</span>
+                cada vez que entrás al gimnasio.
+            </p>
+
+            <div class="manifesto-symbol" aria-hidden="true">✳</div>
+        </section>
+
+        <!-- GUÍA DE TALLES -->
+        <section class="section sizing" id="talles">
+
+            <div class="section-label reveal">
+                <span>04 / SIZE GUIDE</span>
+                <span>FIND YOUR FIT</span>
+            </div>
+
+            <div class="section-heading reveal">
+                <h2>YOUR SIZE.<br><span class="accent">YOUR FIGHT.</span></h2>
+
+                <p>
+                    Encontrá una referencia de talle
+                    para nuestros shorts de Muay Thai.
+                </p>
+            </div>
+
+            <div class="size-interface reveal">
+
+                <div class="size-controls">
+                    <span class="small-label">01 / INGRESÁ TU PESO</span>
+
+                    <div class="weight-display">
+                        <span id="weight-value">65</span>
+                        <small>KG</small>
+                    </div>
+
+                    <input type="range" id="weight-range"
+                           min="40" max="120" value="65"
+                           aria-label="Peso corporal">
+
+                    <div class="range-labels">
+                        <span>40 KG</span>
+                        <span>120 KG</span>
+                    </div>
+
+                    <p>
+                        El peso es orientativo. Para una mayor
+                        precisión, consultanos con tus medidas
+                        de cintura y cadera.
+                    </p>
+                </div>
+
+                <div class="size-result">
+                    <span class="small-label">02 / TALLE ORIENTATIVO</span>
+
+                    <div id="size-value">S</div>
+
+                    <span class="size-result-label">RECOMMENDED FIT</span>
+
+                    <a href="#contacto" id="size-whatsapp"
+                       class="button button-primary magnetic">
+                        CONFIRMAR MI TALLE
+                        <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sizes-row reveal">
+                <span>XS</span>
+                <span>S</span>
+                <span>M</span>
+                <span>L</span>
+                <span>XL</span>
+                <span>2XL</span>
+                <span>3XL</span>
+            </div>
+        </section>
+
+        <!-- PERSONALIZADOS -->
+        <section class="custom" id="personalizados">
+            <div class="custom-grid"></div>
+            <div class="custom-background-text">CUSTOM</div>
+
+            <div class="custom-content reveal">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    AOMORI® CUSTOM DIVISION
+                </div>
+
+                <h2>YOUR TEAM.<br>YOUR <span>RULES.</span></h2>
+
+                <p>
+                    ¿Tenés un gimnasio, equipo de competición
+                    o una promotora? Consultanos por shorts
+                    personalizados con tu propia identidad.
+                </p>
+
+                <a href="#contacto"
+                   data-product="Shorts personalizados para gimnasios"
+                   class="button button-white magnetic">
+                    CREÁ TU PROPIO DISEÑO
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="section contact" id="contacto">
+
+            <div class="section-label reveal">
+                <span>06 / DIRECT CONTACT</span>
+                <span>LET'S CONNECT</span>
+            </div>
+
+            <h2 class="reveal">
+                READY TO<br>
+                <span class="accent">FIGHT?</span>
+            </h2>
+
+            <p class="reveal">
+                Consultas, pedidos, talles y diseños personalizados.
+                Hablemos directamente.
+            </p>
+
+            <div class="contact-links reveal">
+
+                <a href="#contacto" data-instagram class="contact-card magnetic">
+                    <i data-lucide="instagram"></i>
+                    <div>
+                        <span>FOLLOW THE MOVEMENT</span>
+                        <h3>Instagram</h3>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="#contacto" data-whatsapp class="contact-card magnetic">
+                    <i data-lucide="message-circle"></i>
+                    <div>
+                        <span>DIRECT CONTACT</span>
+                        <h3>WhatsApp</h3>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top">
+            <span>INDEPENDENT COMBAT WEAR.</span>
+            <a href="#inicio">
+                BACK TO TOP
+                <i data-lucide="arrow-up"></i>
+            </a>
+        </div>
+
+        <div class="footer-logo">AOMORI<sup>®</sup></div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> AOMORI.</span>
+            <span>DESIGNED IN ARGENTINA.</span>
+            <span>BUILT FOR COMBAT.</span>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="#contacto" data-whatsapp class="floating-whatsapp"
+       aria-label="Contactar por WhatsApp">
+        <i data-lucide="message-circle"></i>
     </a>
 
-    <span>Shorts de Muay Thai · Argentina</span>
-    <a href="#inicio">Volver al inicio</a>
-  </footer>
-
-  <!-- Ventana para ampliar cada short -->
-  <dialog id="detail" aria-label="Detalle">
-    <button class="close" type="button" aria-label="Cerrar">×</button>
-    <div id="detailbody"></div>
-  </dialog>
 </body>
 </html>
