@@ -1,7 +1,7 @@
 
-// =========================================
-// AOMORI — CONFIGURACIÓN GENERAL
-// =========================================
+// ======================================
+// AOMORI — CONFIGURACIÓN
+// ======================================
 
 const CONFIG = {
     instagram: "",
@@ -9,11 +9,9 @@ const CONFIG = {
     message: "Hola AOMORI! Quería consultar por sus productos."
 };
 
-// Agregar el usuario de Instagram sin @.
-// Agregar el número de WhatsApp con código de país,
-// sin +, espacios ni guiones.
-
-document.body.classList.add("js-enabled");
+// Instagram: usuario sin @
+// WhatsApp: código de país + número,
+// sin espacios, guiones ni signo +.
 
 const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
@@ -23,208 +21,189 @@ const finePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
 ).matches;
 
-// =========================================
-// ICONOS
-// =========================================
-
-if (window.lucide) {
-    lucide.createIcons();
-}
+document.body.classList.add("js-enabled");
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
-// =========================================
-// ENLACES DE CONTACTO
-// =========================================
+
+// ======================================
+// ANIMACIÓN INICIAL
+// ======================================
+
+document.querySelectorAll(".entrance").forEach((element, index) => {
+
+    element.style.setProperty(
+        "--delay",
+        `${100 + index * 115}ms`
+    );
+
+});
+
+requestAnimationFrame(() => {
+
+    requestAnimationFrame(() => {
+
+        document.body.classList.add("ready");
+
+    });
+
+});
+
+
+// ======================================
+// CONTACTO Y REDES SOCIALES
+// ======================================
 
 function whatsappURL(message = CONFIG.message) {
+
     return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+
 }
 
-function configureContact(link, url, configured, platform) {
-    if (configured) {
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+function configureLink(element, url, enabled, platform) {
+
+    if (enabled) {
+
+        element.href = url;
+        element.target = "_blank";
+        element.rel = "noopener noreferrer";
+
     } else {
-        link.addEventListener("click", event => {
+
+        element.addEventListener("click", event => {
+
             event.preventDefault();
 
             alert(
-                `El enlace de ${platform} todavía no está configurado.`
+                `El contacto de ${platform} todavía no está configurado.`
             );
+
         });
+
     }
+
 }
 
 document.querySelectorAll("[data-instagram]").forEach(link => {
-    configureContact(
+
+    configureLink(
         link,
         `https://www.instagram.com/${CONFIG.instagram}/`,
         Boolean(CONFIG.instagram),
         "Instagram"
     );
+
 });
 
 document.querySelectorAll("[data-whatsapp]").forEach(link => {
-    configureContact(
+
+    configureLink(
         link,
         whatsappURL(),
         Boolean(CONFIG.whatsapp),
         "WhatsApp"
     );
+
 });
 
 document.querySelectorAll("[data-product]").forEach(link => {
-    const product = link.dataset.product;
 
     const message =
-        `Hola AOMORI! Quería consultar por ${product}.`;
+        `Hola AOMORI! Quería consultar por ${link.dataset.product}.`;
 
-    configureContact(
+    configureLink(
         link,
         whatsappURL(message),
         Boolean(CONFIG.whatsapp),
         "WhatsApp"
     );
+
 });
 
-// =========================================
-// PANTALLA DE CARGA
-// =========================================
 
-const loader = document.getElementById("loader");
-const loaderBar = document.getElementById("loader-bar");
-const loaderCounter = document.getElementById("loader-counter");
-
-let loadingProgress = 0;
-let pageLoaded = document.readyState === "complete";
-let loadingFinished = false;
-
-window.addEventListener("load", () => {
-    pageLoaded = true;
-});
-
-const loadingStart = performance.now();
-
-function finishLoading() {
-    if (loadingFinished) return;
-
-    loadingFinished = true;
-
-    loaderBar.style.width = "100%";
-    loaderCounter.textContent = "100%";
-
-    loader.classList.add("loaded");
-    document.body.classList.add("ready");
-
-    setTimeout(() => {
-        loader.style.display = "none";
-    }, 1100);
-}
-
-function animateLoader(now) {
-
-    if (reducedMotion) {
-        finishLoading();
-        return;
-    }
-
-    const elapsed = now - loadingStart;
-
-    if (pageLoaded || elapsed > 2800) {
-        loadingProgress = Math.min(
-            100,
-            loadingProgress + 5
-        );
-    } else {
-        loadingProgress = Math.min(
-            90,
-            loadingProgress + Math.random() * 2
-        );
-    }
-
-    loaderBar.style.width = `${loadingProgress}%`;
-
-    loaderCounter.textContent =
-        `${Math.floor(loadingProgress)}%`;
-
-    if (loadingProgress >= 100) {
-        finishLoading();
-        return;
-    }
-
-    requestAnimationFrame(animateLoader);
-}
-
-requestAnimationFrame(animateLoader);
-
-document.querySelectorAll(".hero-enter").forEach((el, i) => {
-    el.style.setProperty("--hero-delay", `${i * 110}ms`);
-});
-
-// =========================================
+// ======================================
 // MENÚ RESPONSIVE
-// =========================================
+// ======================================
 
-const menuButton = document.getElementById("menu-toggle");
+const header = document.getElementById("header");
+
 const navigation = document.getElementById("navigation");
-const header = document.querySelector(".header");
+
+const menuButton = document.getElementById("menu-button");
 
 function toggleMenu(force) {
 
-    const isOpen = typeof force === "boolean"
+    const open = typeof force === "boolean"
         ? force
         : !navigation.classList.contains("active");
 
-    navigation.classList.toggle("active", isOpen);
-    menuButton.classList.toggle("active", isOpen);
-    header.classList.toggle("menu-active", isOpen);
-    document.body.classList.toggle("menu-open", isOpen);
+    navigation.classList.toggle("active", open);
+    menuButton.classList.toggle("active", open);
+    header.classList.toggle("menu-active", open);
 
-    menuButton.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("menu-open", open);
+
+    menuButton.setAttribute("aria-expanded", String(open));
 
     menuButton.setAttribute(
         "aria-label",
-        isOpen ? "Cerrar menú" : "Abrir menú"
+        open ? "Cerrar menú" : "Abrir menú"
     );
+
 }
 
-menuButton.addEventListener("click", () => toggleMenu());
+menuButton.addEventListener("click", () => {
+
+    toggleMenu();
+
+});
 
 navigation.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => toggleMenu(false));
+
+    link.addEventListener("click", () => {
+
+        toggleMenu(false);
+
+    });
+
 });
 
 document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
+
         toggleMenu(false);
+
     }
+
 });
 
 window.addEventListener("resize", () => {
-    if (window.innerWidth > 850) {
+
+    if (window.innerWidth > 750) {
+
         toggleMenu(false);
+
     }
+
 });
 
-// =========================================
-// REVEAL ON SCROLL
-// =========================================
 
-const revealElements = document.querySelectorAll(".reveal");
+// ======================================
+// REVELADO PROGRESIVO
+// ======================================
 
-document.querySelectorAll(
-    ".product-grid, .upcoming-grid"
-).forEach(grid => {
+const animatedElements = document.querySelectorAll(
+    ".reveal, .image-reveal"
+);
 
-    [...grid.children].forEach((card, i) => {
-        card.style.setProperty(
-            "--delay",
-            `${i * 110}ms`
-        );
-    });
+document.querySelectorAll(".product-card").forEach((card, index) => {
+
+    card.style.setProperty(
+        "--delay",
+        `${index * 90}ms`
+    );
 
 });
 
@@ -236,143 +215,110 @@ if ("IntersectionObserver" in window && !reducedMotion) {
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
+
                     entry.target.classList.add("visible");
+
                     revealObserver.unobserve(entry.target);
+
                 }
 
             });
 
         },
         {
-            threshold: .12
+            threshold: .08,
+            rootMargin: "0px 0px -15px 0px"
         }
     );
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    animatedElements.forEach(element => {
 
-} else {
-    revealElements.forEach(el => el.classList.add("visible"));
-}
-
-// =========================================
-// TEXTO DEL MANIFIESTO PALABRA POR PALABRA
-// =========================================
-
-const manifesto = document.querySelector(".manifesto-text");
-
-const originalNodes = [...manifesto.childNodes];
-
-manifesto.replaceChildren();
-
-originalNodes.forEach(node => {
-
-    const highlight = node.nodeType === 1;
-
-    const words = node.textContent.trim().split(/\s+/);
-
-    words.filter(Boolean).forEach(word => {
-
-        const span = document.createElement("span");
-
-        span.className = highlight
-            ? "word highlight"
-            : "word";
-
-        span.textContent = word;
-
-        manifesto.append(span, " ");
+        revealObserver.observe(element);
 
     });
 
-});
+} else {
 
-const manifestoWords = [
-    ...manifesto.querySelectorAll(".word")
-];
+    animatedElements.forEach(element => {
 
-// =========================================
-// SCROLL, PARALLAX Y PROGRESO
-// =========================================
+        element.classList.add("visible");
 
-const progressBar = document.getElementById("scroll-progress");
-const banner = document.querySelector(".impact-banner");
-const bannerImage = banner.querySelector("img");
-const heroImage = document.querySelector(".hero-image");
+    });
+
+}
+
+
+// ======================================
+// SCROLL Y PARALLAX
+// ======================================
+
+const hero = document.querySelector(".hero");
+
+const heroVisual = document.querySelector(".hero-visual");
+
+const heroBackground = document.querySelector(
+    ".hero-background-text"
+);
+
+const progressBar = document.getElementById(
+    "scroll-progress"
+);
 
 let scrollScheduled = false;
 
 function updateScroll() {
 
-    const scrollY = window.scrollY;
+    const scroll = window.scrollY;
 
-    const totalHeight =
+    const maxScroll =
         document.documentElement.scrollHeight -
         window.innerHeight;
 
-    const progress = totalHeight > 0
-        ? (scrollY / totalHeight) * 100
+    const progress = maxScroll > 0
+        ? Math.min(1, Math.max(0, scroll / maxScroll))
         : 0;
 
-    progressBar.style.width = `${progress}%`;
+    progressBar.style.transform =
+        `scaleX(${progress})`;
 
-    header.classList.toggle("scrolled", scrollY > 50);
-
-    if (!reducedMotion) {
-
-        if (scrollY < window.innerHeight) {
-            heroImage.style.transform =
-                `translateY(${scrollY * .15}px)`;
-        }
-
-        const bannerRect = banner.getBoundingClientRect();
-
-        if (
-            bannerRect.bottom > 0 &&
-            bannerRect.top < window.innerHeight
-        ) {
-            const offset = (
-                bannerRect.top +
-                bannerRect.height / 2 -
-                window.innerHeight / 2
-            ) * -.13;
-
-            bannerImage.style.transform =
-                `translateY(${offset}px)`;
-        }
-    }
-
-    const textRect = manifesto.getBoundingClientRect();
-
-    const textProgress = Math.max(
-        0,
-        Math.min(
-            1,
-            (window.innerHeight * .88 - textRect.top) /
-            (textRect.height + window.innerHeight * .25)
-        )
+    header.classList.toggle(
+        "scrolled",
+        scroll > 45
     );
 
-    const visibleWords = reducedMotion
-        ? manifestoWords.length
-        : Math.floor(textProgress * manifestoWords.length);
+    if (!reducedMotion && window.innerWidth > 750) {
 
-    manifestoWords.forEach((word, index) => {
+        const heroHeight = hero.offsetHeight;
 
-        word.classList.toggle(
-            "visible",
-            index < visibleWords
-        );
+        if (scroll < heroHeight) {
 
-    });
+            heroVisual.style.transform =
+                `translateY(${scroll * .14}px)`;
+
+            heroBackground.style.transform =
+                `translate(-50%, calc(-50% + ${scroll * .19}px))`;
+
+        }
+
+    } else {
+
+        heroVisual.style.transform = "";
+        heroBackground.style.transform = "";
+
+    }
 
     scrollScheduled = false;
+
 }
 
 window.addEventListener("scroll", () => {
 
     if (!scrollScheduled) {
+
         scrollScheduled = true;
+
         requestAnimationFrame(updateScroll);
+
     }
 
 }, { passive: true });
@@ -381,180 +327,166 @@ window.addEventListener("resize", updateScroll);
 
 updateScroll();
 
-// =========================================
-// CURSOR PERSONALIZADO
-// =========================================
+
+// ======================================
+// MOVIMIENTO DEL PRODUCTO PRINCIPAL
+// ======================================
 
 if (finePointer && !reducedMotion) {
 
-    const dot = document.querySelector(".cursor-dot");
-    const ring = document.querySelector(".cursor-ring");
+    hero.addEventListener("pointermove", event => {
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-    let cursorVisible = false;
+        const rect = hero.getBoundingClientRect();
 
-    document.addEventListener("mousemove", event => {
+        const x =
+            (event.clientX - rect.left) / rect.width - .5;
 
-        mouseX = event.clientX;
-        mouseY = event.clientY;
+        const y =
+            (event.clientY - rect.top) / rect.height - .5;
 
-        if (!cursorVisible) {
+        heroVisual.style.setProperty(
+            "--move-x",
+            `${x * 35}px`
+        );
 
-            ringX = mouseX;
-            ringY = mouseY;
-            cursorVisible = true;
-
-            document.body.classList.add("cursor-enabled");
-
-            dot.style.opacity = "1";
-            ring.style.opacity = "1";
-        }
-
-        dot.style.transform =
-            `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        heroVisual.style.setProperty(
+            "--move-y",
+            `${y * 30}px`
+        );
 
     });
 
-    document.addEventListener("mouseout", event => {
+    hero.addEventListener("pointerleave", () => {
 
-        if (!event.relatedTarget) {
+        heroVisual.style.setProperty("--move-x", "0px");
 
-            cursorVisible = false;
-
-            dot.style.opacity = "0";
-            ring.style.opacity = "0";
-
-            document.body.classList.remove("cursor-enabled");
-        }
+        heroVisual.style.setProperty("--move-y", "0px");
 
     });
 
-    function animateCursor() {
-
-        ringX += (mouseX - ringX) * .15;
-        ringY += (mouseY - ringY) * .15;
-
-        ring.style.transform =
-            `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-
-        requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
-
-    document.querySelectorAll("a, button").forEach(el => {
-
-        el.addEventListener("mouseenter", () => {
-            ring.classList.add("active");
-        });
-
-        el.addEventListener("mouseleave", () => {
-            ring.classList.remove("active");
-        });
-
-    });
 }
 
-// =========================================
-// BOTONES MAGNÉTICOS
-// =========================================
 
-if (finePointer && !reducedMotion) {
+// ======================================
+// GALERÍA HORIZONTAL
+// ======================================
 
-    document.querySelectorAll(".magnetic").forEach(button => {
+const gallery = document.getElementById("product-gallery");
 
-        button.addEventListener("mousemove", event => {
+const galleryPrev = document.getElementById("gallery-prev");
 
-            const rect = button.getBoundingClientRect();
+const galleryNext = document.getElementById("gallery-next");
 
-            const x = event.clientX -
-                rect.left - rect.width / 2;
+const galleryProgress = document.getElementById(
+    "gallery-progress-bar"
+);
 
-            const y = event.clientY -
-                rect.top - rect.height / 2;
+function getCardWidth() {
 
-            button.style.transform =
-                `translate(${x * .14}px, ${y * .20}px)`;
+    const card = gallery.querySelector(".product-card");
 
-        });
+    const styles = window.getComputedStyle(gallery);
 
-        button.addEventListener("mouseleave", () => {
+    const gap = parseFloat(styles.columnGap) || 0;
 
-            button.style.transform =
-                "translate(0px, 0px)";
+    return card.getBoundingClientRect().width + gap;
 
-        });
-
-    });
 }
 
-// =========================================
-// TARJETAS CON PERSPECTIVA 3D
-// =========================================
+function moveGallery(direction) {
 
-if (finePointer && !reducedMotion) {
+    gallery.scrollBy({
 
-    document.querySelectorAll(".tilt").forEach(card => {
+        left: direction * getCardWidth(),
 
-        card.addEventListener("mousemove", event => {
-
-            const rect = card.getBoundingClientRect();
-
-            const x = (
-                event.clientX - rect.left
-            ) / rect.width;
-
-            const y = (
-                event.clientY - rect.top
-            ) / rect.height;
-
-            const rotateY = (x - .5) * 15;
-            const rotateX = (.5 - y) * 15;
-
-            card.style.transform = `
-                perspective(900px)
-                rotateX(${rotateX}deg)
-                rotateY(${rotateY}deg)
-                scale(1.02)
-            `;
-
-        });
-
-        card.addEventListener("mouseleave", () => {
-
-            card.style.transform =
-                "perspective(900px) rotateX(0) rotateY(0) scale(1)";
-
-        });
+        behavior: reducedMotion ? "instant" : "smooth"
 
     });
+
 }
 
-// =========================================
-// GUÍA INTERACTIVA DE TALLES
-// =========================================
+galleryPrev.addEventListener("click", () => {
+
+    moveGallery(-1);
+
+});
+
+galleryNext.addEventListener("click", () => {
+
+    moveGallery(1);
+
+});
+
+function updateGallery() {
+
+    const max = gallery.scrollWidth - gallery.clientWidth;
+
+    const progress = max > 0
+        ? Math.min(1, Math.max(0, gallery.scrollLeft / max))
+        : 1;
+
+    galleryProgress.style.transform =
+        `scaleX(${.25 + progress * .75})`;
+
+    galleryPrev.disabled = gallery.scrollLeft <= 2;
+
+    galleryNext.disabled =
+        max <= 2 || gallery.scrollLeft >= max - 2;
+
+    galleryPrev.style.opacity =
+        galleryPrev.disabled ? ".3" : "1";
+
+    galleryNext.style.opacity =
+        galleryNext.disabled ? ".3" : "1";
+
+}
+
+gallery.addEventListener(
+    "scroll",
+    updateGallery,
+    { passive: true }
+);
+
+window.addEventListener("resize", updateGallery);
+
+updateGallery();
+
+
+// ======================================
+// 04 / SIZE GUIDE
+// ======================================
 
 const weightRange = document.getElementById("weight-range");
+
 const weightValue = document.getElementById("weight-value");
+
 const sizeValue = document.getElementById("size-value");
+
 const sizeWhatsapp = document.getElementById("size-whatsapp");
 
 const sizeOptions = document.querySelectorAll(".sizes-row span");
 
-// Rangos ilustrativos.
-// Reemplazar por los rangos validados de AOMORI.
+
+// IMPORTANTE:
+// Rangos orientativos de ejemplo.
+// Sustituir por los rangos validados de AOMORI.
 
 const sizeChart = [
+
     { size: "XS", max: 55 },
+
     { size: "S", max: 65 },
+
     { size: "M", max: 75 },
+
     { size: "L", max: 85 },
+
     { size: "XL", max: 95 },
+
     { size: "2XL", max: 105 },
+
     { size: "3XL", max: 120 }
+
 ];
 
 let currentSize = "";
@@ -563,23 +495,31 @@ function updateSize() {
 
     const weight = Number(weightRange.value);
 
-    const match = sizeChart.find(item => weight <= item.max);
+    const match = sizeChart.find(
+        item => weight <= item.max
+    );
 
     const size = match ? match.size : "Consultar";
 
     weightValue.textContent = weight;
+
     sizeValue.textContent = size;
 
-    if (size !== currentSize) {
+    // Animación al cambiar de talle
 
-        sizeValue.classList.remove("size-change");
+    if (currentSize !== size) {
+
+        sizeValue.classList.remove("changed");
 
         void sizeValue.offsetWidth;
 
-        sizeValue.classList.add("size-change");
+        sizeValue.classList.add("changed");
 
         currentSize = size;
+
     }
+
+    // Progreso del selector
 
     const percentage =
         ((weight - Number(weightRange.min)) /
@@ -589,10 +529,12 @@ function updateSize() {
     weightRange.style.background = `
         linear-gradient(
             90deg,
-            #9146ff ${percentage}%,
-            #303036 ${percentage}%
+            #8270c4 ${percentage}%,
+            #34323a ${percentage}%
         )
     `;
+
+    // Destacar talle seleccionado
 
     sizeOptions.forEach(option => {
 
@@ -603,16 +545,21 @@ function updateSize() {
 
     });
 
+    // Mensaje personalizado de WhatsApp
+
     const message =
         `Hola AOMORI! Peso ${weight} kg y la guía me recomienda el talle ${size}. Quería confirmar si es el talle correcto para mí.`;
 
     if (CONFIG.whatsapp) {
 
         sizeWhatsapp.href = whatsappURL(message);
+
         sizeWhatsapp.target = "_blank";
+
         sizeWhatsapp.rel = "noopener noreferrer";
 
     }
+
 }
 
 weightRange.addEventListener("input", updateSize);
@@ -623,215 +570,22 @@ if (!CONFIG.whatsapp) {
 
         event.preventDefault();
 
-        alert("El número de WhatsApp todavía no está configurado.");
+        alert(
+            "El número de WhatsApp todavía no está configurado."
+        );
 
     });
+
 }
 
 updateSize();
 
-// =========================================
-// PARTÍCULAS INTERACTIVAS
-// =========================================
 
-const canvas = document.getElementById("particles");
-const ctx = canvas.getContext("2d");
-
-const hero = document.querySelector(".hero");
-
-let canvasWidth = 0;
-let canvasHeight = 0;
-let particles = [];
-
-let heroVisible = true;
-let particleFrame = 0;
-
-const pointer = {
-    x: -1000,
-    y: -1000
-};
-
-function resizeCanvas() {
-
-    const rect = hero.getBoundingClientRect();
-
-    canvasWidth = rect.width;
-    canvasHeight = rect.height;
-
-    const pixelRatio = Math.min(
-        window.devicePixelRatio || 1,
-        2
-    );
-
-    canvas.width = canvasWidth * pixelRatio;
-    canvas.height = canvasHeight * pixelRatio;
-
-    ctx.setTransform(
-        pixelRatio, 0,
-        0, pixelRatio,
-        0, 0
-    );
-
-    const particleCount =
-        window.innerWidth < 600 ? 25 : 65;
-
-    particles = Array.from(
-        { length: particleCount },
-        () => ({
-            x: Math.random() * canvasWidth,
-            y: Math.random() * canvasHeight,
-            vx: (Math.random() - .5) * .65,
-            vy: (Math.random() - .5) * .65,
-            radius: Math.random() * 1.8 + .4
-        })
-    );
-}
-
-function drawParticles() {
-
-    ctx.clearRect(
-        0, 0, canvasWidth, canvasHeight
-    );
-
-    particles.forEach(p => {
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (p.x < 0) p.x = canvasWidth;
-        if (p.x > canvasWidth) p.x = 0;
-        if (p.y < 0) p.y = canvasHeight;
-        if (p.y > canvasHeight) p.y = 0;
-
-        const dx = pointer.x - p.x;
-        const dy = pointer.y - p.y;
-
-        const distance = Math.hypot(dx, dy);
-
-        if (distance < 120 && distance > 0) {
-
-            p.x -= dx / distance * .8;
-            p.y -= dy / distance * .8;
-
-        }
-
-        ctx.beginPath();
-
-        ctx.arc(
-            p.x, p.y,
-            p.radius,
-            0, Math.PI * 2
-        );
-
-        ctx.fillStyle = "rgba(175, 115, 255, .65)";
-        ctx.fill();
-
-    });
-
-    for (let i = 0; i < particles.length; i++) {
-
-        for (let j = i + 1; j < particles.length; j++) {
-
-            const a = particles[i];
-            const b = particles[j];
-
-            const distance = Math.hypot(
-                a.x - b.x,
-                a.y - b.y
-            );
-
-            if (distance < 110) {
-
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-
-                ctx.strokeStyle =
-                    `rgba(145,70,255,${(1 - distance / 110) * .17})`;
-
-                ctx.lineWidth = .65;
-                ctx.stroke();
-            }
-        }
-    }
-}
-
-function animateParticles() {
-
-    if (
-        !heroVisible ||
-        document.hidden ||
-        reducedMotion
-    ) {
-        particleFrame = 0;
-        return;
-    }
-
-    drawParticles();
-
-    particleFrame = requestAnimationFrame(
-        animateParticles
-    );
-}
-
-function startParticles() {
-
-    if (
-        !particleFrame &&
-        heroVisible &&
-        !document.hidden &&
-        !reducedMotion
-    ) {
-        particleFrame = requestAnimationFrame(
-            animateParticles
-        );
-    }
-}
-
-if (ctx && !reducedMotion) {
-
-    resizeCanvas();
-    startParticles();
-
-    window.addEventListener("resize", resizeCanvas);
-
-    hero.addEventListener("mousemove", event => {
-
-        const rect = hero.getBoundingClientRect();
-
-        pointer.x = event.clientX - rect.left;
-        pointer.y = event.clientY - rect.top;
-
-    });
-
-    hero.addEventListener("mouseleave", () => {
-
-        pointer.x = -1000;
-        pointer.y = -1000;
-
-    });
-
-    if ("IntersectionObserver" in window) {
-
-        const particleObserver =
-            new IntersectionObserver(entries => {
-
-                heroVisible = entries[0].isIntersecting;
-
-                if (heroVisible) startParticles();
-
-            });
-
-        particleObserver.observe(hero);
-    }
-
-    document.addEventListener(
-        "visibilitychange",
-        startParticles
-    );
-}
+// ======================================
+// AOMORI
+// ======================================
 
 console.log(
-    "%c AOMORI® — BUILT FOR COMBAT",
-    "background:#9146ff;color:white;padding:12px;font-size:16px;font-weight:bold;"
+    "%c AOMORI — Independent Fightwear",
+    "background:#0b0b0d;color:#b6a9e6;padding:15px;font-size:18px;"
 );
